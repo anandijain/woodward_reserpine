@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -82,8 +83,8 @@ for (const ketFile of ketFiles) {
   manifest.push({
     id,
     title: titleOverrides[id] || `Intermediate ${id}`,
-    ket: `data/${ketFile}`,
-    model3d: `data/3d/${id}.mol`,
+    ket: await versionedDataPath(ketFile),
+    model3d: await versionedDataPath(`3d/${id}.mol`),
     source3d,
     atomCount,
     bondCount,
@@ -177,6 +178,12 @@ function coord(value) {
 
 function field(value, width) {
   return String(value).padStart(width, " ");
+}
+
+async function versionedDataPath(relativePath) {
+  const content = await readFile(path.join(dataDir, relativePath));
+  const hash = createHash("sha256").update(content).digest("hex").slice(0, 12);
+  return `data/${relativePath}?v=${hash}`;
 }
 
 function forceMethylPentaDienoateSCis(text) {
