@@ -5,6 +5,9 @@
     "ket": "data/1a.ket?v=730c21934e98",
     "model3d": "data/3d/1a.mol?v=7bae00059853",
     "source3d": "PubChem CID 4650",
+    "smiles": "O=C1C=CC(=O)C=C1",
+    "pubchemCid": "4650",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/4650",
     "atomCount": 8,
     "bondCount": 8
   },
@@ -14,6 +17,9 @@
     "ket": "data/1b.ket?v=9d7b1170aea1",
     "model3d": "data/3d/1b.mol?v=72af35d82c3b",
     "source3d": "PubChem CID 6001087, s-cis adjusted",
+    "smiles": "O(C(=O)/C=C/C=C)C",
+    "pubchemCid": "6001087",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/6001087",
     "atomCount": 8,
     "bondCount": 7
   },
@@ -23,6 +29,9 @@
     "ket": "data/2.ket?v=3a45a99f5f45",
     "model3d": "data/3d/2.mol?v=3f9761150708",
     "source3d": "Open Babel --gen3d",
+    "smiles": "C1=CC(=O)[C@@H]2[C@H](C1=O)CC=C[C@@H]2C(=O)OC",
+    "pubchemCid": "12772802",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/12772802",
     "atomCount": 18,
     "bondCount": 19
   },
@@ -32,6 +41,9 @@
     "ket": "data/3.ket?v=00f72754e9c7",
     "model3d": "data/3d/3.mol?v=4780d205a110",
     "source3d": "Open Babel --gen3d",
+    "smiles": "C1=C[C@H]2[C@H]3[C@@H]([C@@H]1O)CC=C[C@H]3C(=O)O2",
+    "pubchemCid": "133638082",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/133638082",
     "atomCount": 16,
     "bondCount": 18
   },
@@ -41,6 +53,9 @@
     "ket": "data/4.ket?v=67fd7fc0127e",
     "model3d": "data/3d/4.mol?v=58869714f80c",
     "source3d": "Open Babel --gen3d",
+    "smiles": "C1=C[C@H]2[C@H]3[C@H]4[C@@H]1O[C@@H]([C@@H]([C@H]3C(=O)O2)Br)C4",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 17,
     "bondCount": 20
   },
@@ -50,6 +65,9 @@
     "ket": "data/5.ket?v=7eb31be909ca",
     "model3d": "data/3d/5.mol?v=e2dc9cb36dbc",
     "source3d": "Open Babel --gen3d",
+    "smiles": "C1=C[C@H]2[C@H]3[C@H]4[C@@H]1O[C@@H]([C@@H]([C@H]3C(=O)O2)OC)C4",
+    "pubchemCid": "164674822",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/164674822",
     "atomCount": 18,
     "bondCount": 21
   },
@@ -59,6 +77,9 @@
     "ket": "data/6.ket?v=d492e6351b21",
     "model3d": "data/3d/6.mol?v=ae2786319a03",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@@H]1([C@@H]([C@H]2[C@H]3[C@H]4[C@@H]1O[C@@H]([C@@H]([C@H]3C(=O)O2)OC)C4)O)Br",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 20,
     "bondCount": 23
   },
@@ -68,6 +89,9 @@
     "ket": "data/7.ket?v=399d0522f4ad",
     "model3d": "data/3d/7.mol?v=ae9be7ec9269",
     "source3d": "RDKit ETKDGv3/MMFF",
+    "smiles": "[C@@H]1(C(=O)[C@H]2[C@H]3[C@H]4[C@@H]1O[C@@H]([C@@H]([C@H]3C(=O)O2)OC)C4)Br",
+    "pubchemCid": "164674823",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/164674823",
     "atomCount": 20,
     "bondCount": 23
   },
@@ -77,6 +101,9 @@
     "ket": "data/8.ket?v=700a13a73b7c",
     "model3d": "data/3d/8.mol?v=491963d348cf",
     "source3d": "Open Babel --gen3d",
+    "smiles": "C1=C[C@@H]2[C@H](CC1=O)[C@@H]([C@H]([C@@H](C2)O)OC)C(=O)O",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 19,
     "bondCount": 20
   },
@@ -86,6 +113,9 @@
     "ket": "data/9.ket?v=53a9f9728c57",
     "model3d": "data/3d/9.mol?v=c53e73ab2fe4",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@@H]1([C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)C)C=O)CC(=O)OC",
+    "pubchemCid": "11024000",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/11024000",
     "atomCount": 25,
     "bondCount": 25
   },
@@ -95,6 +125,9 @@
     "ket": "data/10.ket?v=7bda4d7382fa",
     "model3d": "data/3d/10.mol?v=236045b85088",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)C)CN(C(=O)C2)CCc1c2c(cc(OC)cc2)[nH]c1",
+    "pubchemCid": "10027782",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/10027782",
     "atomCount": 36,
     "bondCount": 39
   },
@@ -104,6 +137,9 @@
     "ket": "data/11.ket?v=5cffa769897d",
     "model3d": "data/3d/11.mol?v=aba8731717e3",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)C)C[N+](=C(C2)Cl)CCc1c2c(cc(OC)cc2)[nH]c1",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 36,
     "bondCount": 39
   },
@@ -113,6 +149,9 @@
     "ket": "data/12.ket?v=1aaee7707b3d",
     "model3d": "data/3d/12.mol?v=09fcf77fe7b8",
     "source3d": "12_3d.mol",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)C)C[N+]1=C(C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 35,
     "bondCount": 39
   },
@@ -122,6 +161,9 @@
     "ket": "data/13.ket?v=08df15568471",
     "model3d": "data/3d/13.mol?v=b02791e6d471",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)C)CN1[C@@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 36,
     "bondCount": 40
   },
@@ -131,6 +173,9 @@
     "ket": "data/14.ket?v=99f9d58f3539",
     "model3d": "data/3d/14.mol?v=8b996cd81159",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)O)OC)O)CN1[C@@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "12304348",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/12304348",
     "atomCount": 32,
     "bondCount": 36
   },
@@ -140,6 +185,9 @@
     "ket": "data/16.ket?v=5fca29044de6",
     "model3d": "data/3d/16.mol?v=2fee496fbdf9",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@@H]3[C@@H]([C@H]1C(=O)O3)OC)CN1[C@@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "",
+    "pubchemUrl": "",
     "atomCount": 31,
     "bondCount": 36
   },
@@ -149,6 +197,9 @@
     "ket": "data/17.ket?v=f487916dd0d2",
     "model3d": "data/3d/17.mol?v=05444fbced4f",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@@H]3[C@@H]([C@H]1C(=O)O3)OC)CN1[C@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "11531058",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/11531058",
     "atomCount": 31,
     "bondCount": 36
   },
@@ -158,6 +209,9 @@
     "ket": "data/18.ket?v=790bfe58797f",
     "model3d": "data/3d/18.mol?v=c003de159446",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)O)CN1[C@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "73532",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/73532",
     "atomCount": 33,
     "bondCount": 37
   },
@@ -167,6 +221,9 @@
     "ket": "data/19.ket?v=4b98a8ee9ea9",
     "model3d": "data/3d/19.mol?v=8e73695f64b1",
     "source3d": "Open Babel --gen3d",
+    "smiles": "[C@H]12[C@H](C[C@H]([C@@H]([C@H]1C(=O)OC)OC)OC(=O)c1cc(OC)c(c(c1)OC)OC)CN1[C@H](C2)c2c(c3c(cc(OC)cc3)[nH]2)CC1",
+    "pubchemCid": "5770",
+    "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/5770",
     "atomCount": 47,
     "bondCount": 52
   }

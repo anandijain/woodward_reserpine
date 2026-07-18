@@ -42,12 +42,13 @@ a {
 .app-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   gap: 18px;
   padding: 18px;
 }
 
 .topbar,
+.metadata-bar,
 .controls {
   width: min(1420px, 100%);
   margin: 0 auto;
@@ -102,6 +103,70 @@ h1 {
 .counter span:first-child {
   color: var(--accent-strong);
   font-size: 1.6rem;
+}
+
+.metadata-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.76);
+}
+
+.smiles-field {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.metadata-label {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#slide-smiles {
+  min-width: 0;
+  display: block;
+  overflow-x: auto;
+  padding: 5px 0;
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pubchem-link,
+.pubchem-missing {
+  justify-self: end;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.pubchem-link {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.pubchem-link:hover,
+.pubchem-link:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.pubchem-missing {
+  color: var(--muted);
 }
 
 .stage {
@@ -395,6 +460,7 @@ h2 {
 
 @media (max-width: 620px) {
   .topbar,
+  .metadata-bar,
   .controls {
     grid-template-columns: 1fr;
   }
@@ -410,6 +476,20 @@ h2 {
 
   .controls {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .metadata-bar {
+    align-items: start;
+  }
+
+  .smiles-field {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .pubchem-link,
+  .pubchem-missing {
+    justify-self: start;
   }
 
   .progress-dots {

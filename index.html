@@ -20,6 +20,17 @@
         </div>
       </header>
 
+      <section class="metadata-bar" aria-label="Molecule metadata">
+        <div class="smiles-field">
+          <span class="metadata-label">SMILES</span>
+          <code id="slide-smiles"></code>
+        </div>
+        <a id="pubchem-link" class="pubchem-link" href="#" target="_blank" rel="noreferrer">
+          PubChem CID <span id="pubchem-cid"></span>
+        </a>
+        <span id="pubchem-missing" class="pubchem-missing">No exact PubChem match</span>
+      </section>
+
       <section class="stage" aria-label="Intermediate slideshow">
         <aside class="slide-rail" aria-label="Intermediates">
           <div id="slide-rail" class="rail-list"></div>

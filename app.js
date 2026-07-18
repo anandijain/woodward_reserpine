@@ -26,6 +26,10 @@ const els = {
   prev: document.querySelector("#prev-slide"),
   next: document.querySelector("#next-slide"),
   dots: document.querySelector("#progress-dots"),
+  smiles: document.querySelector("#slide-smiles"),
+  pubchemLink: document.querySelector("#pubchem-link"),
+  pubchemCid: document.querySelector("#pubchem-cid"),
+  pubchemMissing: document.querySelector("#pubchem-missing"),
   ketLink: document.querySelector("#ket-link"),
   molLink: document.querySelector("#mol-link"),
   playToggle: document.querySelector("#play-toggle"),
@@ -186,6 +190,16 @@ async function showSlide(index, options = {}) {
   els.index.textContent = String(state.index + 1);
   els.ketLink.href = slide.ket;
   els.molLink.href = slide.model3d;
+  els.smiles.textContent = slide.smiles || "Unavailable";
+  if (slide.pubchemUrl && slide.pubchemCid) {
+    els.pubchemLink.href = slide.pubchemUrl;
+    els.pubchemCid.textContent = slide.pubchemCid;
+    els.pubchemLink.hidden = false;
+    els.pubchemMissing.hidden = true;
+  } else {
+    els.pubchemLink.hidden = true;
+    els.pubchemMissing.hidden = false;
+  }
   if (updateHash && window.location.hash !== `#${slide.id}`) {
     history.replaceState(null, "", `#${slide.id}`);
   }

@@ -24,6 +24,8 @@ For the later intermediates, the script uses `data/*_3d.mol` when present and ot
 
 The site vendors Three.js in `vendor/three.module.min.js`, so the rotating 3D pane does not depend on a CDN at runtime.
 
+Each slide includes a generated SMILES string. PubChem links are included when an exact InChIKey lookup resolved a CID for the drawn structure.
+
 ## Run locally
 
 Use any static file server from the repository root, for example:

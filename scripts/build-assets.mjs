@@ -31,6 +31,21 @@ const rdkit3d = {
   "7": "RDKit ETKDGv3/MMFF",
 };
 
+const pubchemCidById = {
+  "1a": "4650",
+  "1b": "6001087",
+  "2": "12772802",
+  "3": "133638082",
+  "5": "164674822",
+  "7": "164674823",
+  "9": "11024000",
+  "10": "10027782",
+  "14": "12304348",
+  "17": "11531058",
+  "18": "73532",
+  "19": "5770",
+};
+
 await mkdir(threeDir, { recursive: true });
 
 const ketFiles = (await readdir(dataDir))
@@ -80,12 +95,16 @@ for (const ketFile of ketFiles) {
   const ket = JSON.parse(await readFile(path.join(dataDir, ketFile), "utf8"));
   const atomCount = ket.mol0?.atoms?.length ?? 0;
   const bondCount = ket.mol0?.bonds?.length ?? 0;
+  const pubchemCid = pubchemCidById[id] || "";
   manifest.push({
     id,
     title: titleOverrides[id] || `Intermediate ${id}`,
     ket: await versionedDataPath(ketFile),
     model3d: await versionedDataPath(`3d/${id}.mol`),
     source3d,
+    smiles: await smilesForId(id, target3d),
+    pubchemCid,
+    pubchemUrl: pubchemCid ? `https://pubchem.ncbi.nlm.nih.gov/compound/${pubchemCid}` : "",
     atomCount,
     bondCount,
   });
@@ -109,6 +128,17 @@ async function generateWithOpenBabel(id, inputMol, target3d, expectNonPlanar) {
     await unlinkIfExists(tempTarget);
     throw new Error(`Open Babel failed for ${id}: ${error.message}`);
   }
+}
+
+async function smilesForId(id, target3d) {
+  const sourceMol = existsSync(path.join(dataDir, `${id}.mol`)) ? path.join(dataDir, `${id}.mol`) : target3d;
+  const { stdout } = await execFileAsync("obabel", [sourceMol, "-osmi", "-d"], {
+    cwd: root,
+    maxBuffer: 1024 * 1024,
+  });
+  const smiles = stdout.trim().split(/\s+/)[0];
+  if (!smiles) throw new Error(`Could not derive SMILES for ${id}`);
+  return smiles;
 }
 
 async function generateWithRdkit(id, inputMol, target3d, expectNonPlanar) {
