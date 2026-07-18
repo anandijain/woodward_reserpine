@@ -67,7 +67,7 @@
     "title": "Intermediate 7",
     "ket": "data/7.ket",
     "model3d": "data/3d/7.mol",
-    "source3d": "Open Babel --gen3d",
+    "source3d": "RDKit ETKDGv3/MMFF",
     "atomCount": 20,
     "bondCount": 23
   },

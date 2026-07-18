@@ -26,6 +26,10 @@ const pubchem3d = {
   },
 };
 
+const rdkit3d = {
+  "7": "RDKit ETKDGv3/MMFF",
+};
+
 await mkdir(threeDir, { recursive: true });
 
 const ketFiles = (await readdir(dataDir))
@@ -36,11 +40,12 @@ const manifest = [];
 for (const ketFile of ketFiles) {
   const id = ketFile.replace(/\.ket$/, "");
   const target3d = path.join(threeDir, `${id}.mol`);
+  const expectNonPlanar = shouldRequireNonPlanar3d(id);
   let source3d = "";
 
   if (pubchem3d[id]) {
     source3d = `PubChem CID ${pubchem3d[id].cid}`;
-    if (!(await isUsableMolfile(target3d))) {
+    if (!(await isUsableMolfile(target3d, expectNonPlanar))) {
       console.log(`Fetching ${id} from ${source3d}`);
       const response = await fetch(pubchem3d[id].url);
       if (!response.ok) throw new Error(`PubChem fetch failed for ${id}: ${response.status}`);
@@ -50,18 +55,24 @@ for (const ketFile of ketFiles) {
       await writeFile(target3d, forceMethylPentaDienoateSCis(await readFile(target3d, "utf8")));
       source3d += ", s-cis adjusted";
     }
+  } else if (rdkit3d[id]) {
+    source3d = rdkit3d[id];
+    if (!(await isUsableMolfile(target3d, expectNonPlanar))) {
+      console.log(`Generating ${id} with RDKit`);
+      await generateWithRdkit(id, path.join(dataDir, `${id}.mol`), target3d, expectNonPlanar);
+    }
   } else if (existsSync(path.join(dataDir, `${id}_3d.mol`))) {
     source3d = `${id}_3d.mol`;
-    if (!(await isUsableMolfile(target3d))) {
+    if (!(await isUsableMolfile(target3d, expectNonPlanar))) {
       await writeFile(target3d, await readFile(path.join(dataDir, `${id}_3d.mol`), "utf8"));
     }
   } else {
     source3d = "Open Babel --gen3d";
     const inputMol = path.join(dataDir, `${id}.mol`);
     if (!existsSync(inputMol)) throw new Error(`No 3D source path for ${id}`);
-    if (!(await isUsableMolfile(target3d))) {
+    if (!(await isUsableMolfile(target3d, expectNonPlanar))) {
       console.log(`Generating ${id} with Open Babel`);
-      await generateWithOpenBabel(id, inputMol, target3d);
+      await generateWithOpenBabel(id, inputMol, target3d, expectNonPlanar);
     }
   }
 
@@ -82,14 +93,14 @@ for (const ketFile of ketFiles) {
 await writeFile(path.join(dataDir, "intermediates.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Wrote ${manifest.length} intermediates to data/intermediates.json`);
 
-async function generateWithOpenBabel(id, inputMol, target3d) {
+async function generateWithOpenBabel(id, inputMol, target3d, expectNonPlanar) {
   const tempTarget = `${target3d}.tmp-${process.pid}`;
   try {
     await execFileAsync("obabel", [inputMol, "-O", tempTarget, "-h", "--gen3d"], {
       cwd: root,
       maxBuffer: 1024 * 1024 * 8,
     });
-    if (!(await isUsableMolfile(tempTarget))) {
+    if (!(await isUsableMolfile(tempTarget, expectNonPlanar))) {
       throw new Error("Open Babel wrote an empty or invalid molfile");
     }
     await rename(tempTarget, target3d);
@@ -99,10 +110,57 @@ async function generateWithOpenBabel(id, inputMol, target3d) {
   }
 }
 
-async function isUsableMolfile(filePath) {
+async function generateWithRdkit(id, inputMol, target3d, expectNonPlanar) {
+  const tempTarget = `${target3d}.tmp-${process.pid}`;
+  try {
+    await execFileAsync("uv", ["run", "--with", "rdkit", "python", "scripts/embed-rdkit.py", inputMol, tempTarget], {
+      cwd: root,
+      maxBuffer: 1024 * 1024 * 8,
+    });
+    if (!(await isUsableMolfile(tempTarget, expectNonPlanar))) {
+      throw new Error("RDKit wrote an empty, invalid, or planar molfile");
+    }
+    await rename(tempTarget, target3d);
+  } catch (error) {
+    await unlinkIfExists(tempTarget);
+    throw new Error(`RDKit failed for ${id}: ${error.message}`);
+  }
+}
+
+async function isUsableMolfile(filePath, expectNonPlanar = false) {
   if (!existsSync(filePath)) return false;
   const text = await readFile(filePath, "utf8");
-  return text.length > 128 && /M\s+END|M\s+V30 END CTAB/.test(text);
+  if (text.length <= 128 || !/M\s+END|M\s+V30 END CTAB/.test(text)) return false;
+  return !expectNonPlanar || coordinateSpread(text).zSpread > 0.05;
+}
+
+function shouldRequireNonPlanar3d(id) {
+  return Number.isInteger(Number(id)) && Number(id) >= 2;
+}
+
+function coordinateSpread(text) {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const zValues = [];
+  if (text.includes("V3000")) {
+    let mode = "";
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (line.includes("BEGIN ATOM")) mode = "atom";
+      else if (line.includes("END ATOM")) mode = "";
+      else if (mode === "atom" && line.startsWith("M  V30")) {
+        const parts = line.split(/\s+/);
+        zValues.push(Number.parseFloat(parts[6]));
+      }
+    }
+  } else {
+    const atomCount = Number.parseInt((lines[3] || "").slice(0, 3), 10);
+    for (let i = 0; i < atomCount; i += 1) {
+      zValues.push(Number.parseFloat((lines[4 + i] || "").slice(20, 30)));
+    }
+  }
+  const validZ = zValues.filter(Number.isFinite);
+  if (!validZ.length) return { zSpread: 0 };
+  return { zSpread: Math.max(...validZ) - Math.min(...validZ) };
 }
 
 async function unlinkIfExists(filePath) {

@@ -8,6 +8,8 @@ A small static slideshow for the hand-drawn Ketcher intermediates in the Woodwar
 node scripts/build-assets.mjs
 ```
 
+This requires Open Babel. Rebuilding slide `7` also invokes `uv run --with rdkit` for the RDKit ETKDG/MMFF conformer.
+
 The script writes:
 
 - `data/intermediates.json`
@@ -18,7 +20,7 @@ The first two 3D structures come from PubChem:
 - `1a`: p-benzoquinone, PubChem CID `4650`
 - `1b`: methyl `(2E)-penta-2,4-dienoate`, PubChem CID `6001087`, adjusted into the s-cis diene conformer
 
-For the later intermediates, the script uses `data/*_3d.mol` when present and otherwise runs Open Babel `--gen3d` from the hand-authored V3000 molfile. Open Babel writes through a temporary file first, so an interrupted generation should not leave behind a zero-byte derived molfile.
+For the later intermediates, the script uses `data/*_3d.mol` when present and otherwise runs Open Babel `--gen3d` from the hand-authored V3000 molfile. Slide `7` uses RDKit ETKDG/MMFF because Open Babel reports `3D coordinate generation failed` for that stereochemical graph and otherwise leaves behind a planar 2D molfile. Generated files write through a temporary file first, and stereochemical intermediates are checked for nonplanar z-coordinate spread.
 
 The site vendors Three.js in `vendor/three.module.min.js`, so the rotating 3D pane does not depend on a CDN at runtime.
 

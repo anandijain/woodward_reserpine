@@ -60,7 +60,7 @@ async function init() {
 
   buildNavigation();
   bindEvents();
-  await showSlide(0);
+  await showSlide(slideIndexFromHash(), { updateHash: false });
   startAnimation();
 }
 
@@ -172,15 +172,23 @@ function bindEvents() {
   });
 
   window.addEventListener("resize", draw3d);
+  window.addEventListener("hashchange", () => {
+    const index = slideIndexFromHash();
+    if (index !== state.index) showSlide(index, { updateHash: false });
+  });
 }
 
-async function showSlide(index) {
+async function showSlide(index, options = {}) {
+  const { updateHash = true } = options;
   state.index = (index + state.slides.length) % state.slides.length;
   const slide = state.slides[state.index];
   els.title.textContent = slide.title;
   els.index.textContent = String(state.index + 1);
   els.ketLink.href = slide.ket;
   els.molLink.href = slide.model3d;
+  if (updateHash && window.location.hash !== `#${slide.id}`) {
+    history.replaceState(null, "", `#${slide.id}`);
+  }
 
   [...els.rail.children].forEach((item, itemIndex) => {
     item.setAttribute("aria-current", itemIndex === state.index ? "true" : "false");
@@ -195,6 +203,12 @@ async function showSlide(index) {
   fit3dMolecule();
   buildThreeMolecule();
   draw3d();
+}
+
+function slideIndexFromHash() {
+  const id = window.location.hash.replace(/^#/, "");
+  const index = state.slides.findIndex((slide) => slide.id === id);
+  return index >= 0 ? index : 0;
 }
 
 async function fetchText(path) {
