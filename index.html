@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Woodward Reserpine Intermediates</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="identity">
+          <p class="eyebrow">Woodward reserpine synthesis</p>
+          <h1 id="slide-title">Loading intermediates...</h1>
+        </div>
+        <div class="counter" aria-live="polite">
+          <span id="slide-index">--</span>
+          <span>/</span>
+          <span id="slide-total">--</span>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Intermediate slideshow">
+        <aside class="slide-rail" aria-label="Intermediates">
+          <div id="slide-rail" class="rail-list"></div>
+        </aside>
+
+        <section class="viewer-grid">
+          <article class="viewer-pane" aria-labelledby="twod-heading">
+            <div class="pane-header">
+              <h2 id="twod-heading">2D</h2>
+              <a id="ket-link" class="file-link" href="#" download>Ket</a>
+            </div>
+            <div id="structure-2d" class="structure-2d" role="img" aria-label="2D molecular drawing"></div>
+          </article>
+
+          <article class="viewer-pane viewer-pane-3d" aria-labelledby="threed-heading">
+            <div class="pane-header">
+              <h2 id="threed-heading">3D</h2>
+              <a id="mol-link" class="file-link" href="#" download>Mol</a>
+            </div>
+            <canvas id="structure-3d" class="structure-3d" aria-label="3D molecular drawing"></canvas>
+            <div class="canvas-overlay">
+              <button id="play-toggle" class="icon-button" type="button" aria-label="Pause rotation" title="Pause rotation">
+                <span aria-hidden="true">II</span>
+              </button>
+              <button id="reset-view" class="icon-button" type="button" aria-label="Reset 3D view" title="Reset 3D view">
+                <span aria-hidden="true">&#8635;</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <nav class="controls" aria-label="Slideshow controls">
+        <button id="prev-slide" type="button">Previous</button>
+        <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        <button id="next-slide" type="button">Next</button>
+      </nav>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

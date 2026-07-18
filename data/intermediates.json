@@ -1,0 +1,173 @@
+[
+  {
+    "id": "1a",
+    "title": "1a: p-Benzoquinone",
+    "ket": "data/1a.ket",
+    "model3d": "data/3d/1a.mol",
+    "source3d": "PubChem CID 4650",
+    "atomCount": 8,
+    "bondCount": 8
+  },
+  {
+    "id": "1b",
+    "title": "1b: Methyl (2E)-penta-2,4-dienoate",
+    "ket": "data/1b.ket",
+    "model3d": "data/3d/1b.mol",
+    "source3d": "PubChem CID 6001087, s-cis adjusted",
+    "atomCount": 8,
+    "bondCount": 7
+  },
+  {
+    "id": "2",
+    "title": "Intermediate 2",
+    "ket": "data/2.ket",
+    "model3d": "data/3d/2.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 18,
+    "bondCount": 19
+  },
+  {
+    "id": "3",
+    "title": "Intermediate 3",
+    "ket": "data/3.ket",
+    "model3d": "data/3d/3.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 16,
+    "bondCount": 18
+  },
+  {
+    "id": "4",
+    "title": "Intermediate 4",
+    "ket": "data/4.ket",
+    "model3d": "data/3d/4.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 17,
+    "bondCount": 20
+  },
+  {
+    "id": "5",
+    "title": "Intermediate 5",
+    "ket": "data/5.ket",
+    "model3d": "data/3d/5.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 18,
+    "bondCount": 21
+  },
+  {
+    "id": "6",
+    "title": "Intermediate 6",
+    "ket": "data/6.ket",
+    "model3d": "data/3d/6.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 20,
+    "bondCount": 23
+  },
+  {
+    "id": "7",
+    "title": "Intermediate 7",
+    "ket": "data/7.ket",
+    "model3d": "data/3d/7.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 20,
+    "bondCount": 23
+  },
+  {
+    "id": "8",
+    "title": "Intermediate 8",
+    "ket": "data/8.ket",
+    "model3d": "data/3d/8.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 19,
+    "bondCount": 20
+  },
+  {
+    "id": "9",
+    "title": "Intermediate 9",
+    "ket": "data/9.ket",
+    "model3d": "data/3d/9.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 25,
+    "bondCount": 25
+  },
+  {
+    "id": "10",
+    "title": "Intermediate 10",
+    "ket": "data/10.ket",
+    "model3d": "data/3d/10.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 36,
+    "bondCount": 39
+  },
+  {
+    "id": "11",
+    "title": "Intermediate 11",
+    "ket": "data/11.ket",
+    "model3d": "data/3d/11.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 36,
+    "bondCount": 39
+  },
+  {
+    "id": "12",
+    "title": "Intermediate 12",
+    "ket": "data/12.ket",
+    "model3d": "data/3d/12.mol",
+    "source3d": "12_3d.mol",
+    "atomCount": 35,
+    "bondCount": 39
+  },
+  {
+    "id": "13",
+    "title": "Intermediate 13",
+    "ket": "data/13.ket",
+    "model3d": "data/3d/13.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 36,
+    "bondCount": 40
+  },
+  {
+    "id": "14",
+    "title": "Intermediate 14",
+    "ket": "data/14.ket",
+    "model3d": "data/3d/14.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 32,
+    "bondCount": 36
+  },
+  {
+    "id": "16",
+    "title": "Intermediate 16",
+    "ket": "data/16.ket",
+    "model3d": "data/3d/16.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 31,
+    "bondCount": 36
+  },
+  {
+    "id": "17",
+    "title": "Intermediate 17",
+    "ket": "data/17.ket",
+    "model3d": "data/3d/17.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 31,
+    "bondCount": 36
+  },
+  {
+    "id": "18",
+    "title": "Intermediate 18",
+    "ket": "data/18.ket",
+    "model3d": "data/3d/18.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 33,
+    "bondCount": 37
+  },
+  {
+    "id": "19",
+    "title": "Intermediate 19",
+    "ket": "data/19.ket",
+    "model3d": "data/3d/19.mol",
+    "source3d": "Open Babel --gen3d",
+    "atomCount": 47,
+    "bondCount": 52
+  }
+]
